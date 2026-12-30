@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>スマホ・自宅ネットの年間固定費ムダ診断｜3ステップ無料チェッカー</title>
+<meta name="description" content="スマホのキャリアと自宅ネットの月額料金を3ステップで選ぶだけ。年間の通信費と、見直しで浮く目安金額をグラフでわかりやすく診断できる無料ツールです。光回線の乗り換えや引っ越しタイミングも案内します。">
+<meta property="og:title" content="スマホ・自宅ネットの年間固定費ムダ診断">
+<meta property="og:description" content="3ステップ・約30秒で、年間の通信費と見直しで浮く目安金額がわかる無料診断ツール。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="固定費ムダ診断">
+<meta name="theme-color" content="#0a4f4a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%A1%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f2f7f5;
+  --bg-2:#e7f0ed;
+  --card:#ffffff;
+  --card-2:#f7fbfa;
+  --ink:#122b29;
+  --ink-2:#4c6461;
+  --line:#d5e3df;
+  --teal:#0d6e66;
+  --teal-2:#095049;
+  --teal-soft:#e0f2ee;
+  --amber:#e89a12;
+  --amber-soft:#fff4d9;
+  --amber-ink:#7a4f00;
+  --coral:#d64a36;
+  --coral-soft:#fdeae6;
+  --shadow:0 2px 4px rgba(8,52,47,.05),0 14px 34px rgba(8,52,47,.10);
+  --shadow-sm:0 1px 2px rgba(8,52,47,.06),0 6px 16px rgba(8,52,47,.07);
+  --radius:20px;
+  --radius-sm:14px;
+  --sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic","Noto Sans JP","Noto Sans CJK JP",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --num:"SF Pro Display","Helvetica Neue",Arial,"Hiragino Sans","Yu Gothic",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0c1716; --bg-2:#122220; --card:#152523; --card-2:#1b2e2b;
+    --ink:#eef8f6; --ink-2:#a7c0bc; --line:#2b423e;
+    --teal:#59d7c6; --teal-2:#2fae9e; --teal-soft:#153a36;
+    --amber:#f3b64a; --amber-soft:#372a0d; --amber-ink:#f6cd7c;
+    --coral:#ff806c; --coral-soft:#3a1a15;
+    --shadow:0 2px 4px rgba(0,0,0,.3),0 14px 34px rgba(0,0,0,.35);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.3),0 6px 16px rgba(0,0,0,.3);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);
+  line-height:1.75;font-size:15px;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{max-width:100%;height:auto}
+button{font-family:inherit;color:inherit}
+a{color:var(--teal)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wrap{width:100%;max-width:680px;margin:0 auto;padding:0 16px}
+section[id],div[id]{scroll-margin-top:64px}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:9px 14px;background:rgba(242,247,245,.9);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+@media (prefers-color-scheme: dark){ .site-header{background:rgba(12,23,22,.9)} }
+.brand{display:flex;align-items:center;gap:6px;font-weight:800;font-size:15.5px;letter-spacing:.04em;color:var(--ink);text-decoration:none}
+.brand .dot{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(150deg,var(--teal),var(--teal-2));color:#ecfffb;font-size:13px;flex:none}
+.header-cta{
+  flex:none;font-size:12.5px;font-weight:700;color:#fff;text-decoration:none;
+  background:var(--teal);padding:7px 13px;border-radius:999px;letter-spacing:.03em;
+}
+@media (prefers-color-scheme: dark){ .header-cta{color:#06201d} }
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;color:#f1fbf9;text-align:center;
+  padding:38px 14px 46px;
+  background:
+    radial-gradient(circle at 85% 8%, rgba(243,182,74,.26) 0 84px, transparent 86px),
+    radial-gradient(circle at 6% 92%, rgba(89,215,198,.22) 0 110px, transparent 112px),
+    linear-gradient(155deg,#062f2c 0%,#0b5a54 55%,#0a4743 100%);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(rgba(233,255,250,.14) 1px, transparent 1.3px);
+  background-size:18px 18px;
+}
+.hero > *{position:relative;z-index:1}
+.hero-kicker{
+  display:inline-block;margin:0 0 12px;padding:4px 14px;border-radius:999px;
+  font-size:12px;font-weight:700;letter-spacing:.12em;color:#ffe8b3;
+  background:rgba(255,255,255,.08);border:1px solid rgba(243,182,74,.45);
+}
+.hero-title{
+  margin:0;font-weight:900;line-height:1.42;letter-spacing:.01em;
+  font-size:clamp(21px,6.2vw,36px);
+  text-shadow:0 2px 18px rgba(0,0,0,.28);
+}
+.hero-title span{color:#ffd988}
+.hero-lead{margin:14px auto 0;max-width:29em;font-size:14.5px;color:#d6ece8}
+.hero-tags{list-style:none;display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:18px 0 0;padding:0}
+.hero-tags li{font-size:12px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid rgba(137,226,214,.35);color:#e9faf7;letter-spacing:.02em}
+.hero-btn{
+  display:inline-block;margin-top:22px;padding:15px 32px;border-radius:999px;
+  background:linear-gradient(180deg,#ffbe3b,#eda414);color:#3a2500;font-weight:900;
+  font-size:16.5px;text-decoration:none;letter-spacing:.03em;
+  box-shadow:0 10px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.5);
+}
+.hero-btn:active{transform:translateY(1px)}
+.hero-pr{margin:16px 0 0;font-size:11px;letter-spacing:.03em;color:rgba(226,246,242,.8)}
+
+/* ---------- check / progress ---------- */
+.check-section{padding:18px 0 8px}
+.progress{
+  list-style:none;display:flex;gap:6px;margin:0 0 14px;padding:0;
+}
+.p-step{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  min-height:54px;padding:6px 2px;border-radius:12px;border:1px solid var(--line);
+  background:var(--card);font-size:10.5px;font-weight:700;color:var(--ink-2);letter-spacing:0;
+  cursor:default;line-height:1.3;
+}
+.p-step .p-num{
+  width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
+  background:var(--bg-2);font-size:11px;font-weight:800;color:var(--ink-2);
+}
+.p-step.is-current{border-color:var(--teal);color:var(--teal);background:var(--teal-soft)}
+.p-step.is-current .p-num{background:var(--teal);color:#fff}
+@media (prefers-color-scheme: dark){ .p-step.is-current .p-num{color:#06201d} }
+.p-step.is-done{color:var(--teal);cursor:pointer;border-color:var(--line)}
+.p-step.is-done .p-num{background:var(--teal);color:#fff}
+@media (prefers-color-scheme: dark){ .p-step.is-done .p-num{color:#06201d} }
+
+/* ---------- panel ---------- */
+.panel{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:20px 16px 18px;margin-bottom:14px;
+}
+.step-kicker{margin:0 0 4px;font-size:12px;font-weight:800;color:var(--teal);letter-spacing:.14em}
+.step-title{margin:0 0 8px;font-size:19px;font-weight:800;line-height:1.45;letter-spacing:.01em}
+.step-help{margin:0 0 14px;font-size:13.5px;color:var(--ink-2)}
+
+/* step1 options */
+.opt-list{display:flex;flex-direction:column;gap:10px}
+.opt-btn{
+  width:100%;display:flex;align-items:center;gap:12px;text-align:left;
+  padding:13px 12px;border-radius:var(--radius-sm);border:1.5px solid var(--line);
+  background:var(--card-2);cursor:pointer;transition:border-color .15s,background .15s,transform .08s;
+  min-height:62px;
+}
+.opt-btn:active{transform:scale(.99)}
+.opt-btn[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft);box-shadow:0 0 0 2px rgba(13,110,102,.18)}
+.opt-icon{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:21px;background:var(--teal-soft)}
+.opt-body{flex:1;display:flex;flex-direction:column;gap:1px;min-width:0}
+.opt-title{font-size:15px;font-weight:800;line-height:1.4}
+.opt-desc{font-size:12px;color:var(--ink-2);line-height:1.4}
+.opt-check{flex:none;font-size:20px;color:var(--ink-2);font-weight:700}
+.opt-btn[aria-pressed="true"] .opt-check{color:var(--teal)}
+
+/* fields */
+.field{margin-top:16px}
+.field:first-of-type{margin-top:0}
+.field-label{display:block;font-size:13.5px;font-weight:800;margin-bottom:6px}
+.field-hint{margin:6px 0 0;font-size:11.5px;color:var(--ink-2);line-height:1.55}
+.bill-display{display:flex;align-items:baseline;gap:4px;justify-content:center;margin:2px 0 4px}
+.bill-display span#billValue{font-family:var(--num);font-size:34px;font-weight:900;color:var(--teal);letter-spacing:.02em}
+.bill-unit{font-size:13px;color:var(--ink-2);font-weight:700}
+input[type="range"]{width:100%;height:38px;accent-color:var(--teal);cursor:pointer;margin:0}
+.range-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-2);margin-top:-4px}
+.chip-row{display:flex;gap:6px;margin-top:10px}
+.chip{
+  flex:1;min-height:42px;border-radius:10px;border:1px solid var(--line);
+  background:var(--card);font-size:12.5px;font-weight:700;cursor:pointer;padding:4px 0;
+}
+.chip[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft);color:var(--teal)}
+.nonet-note{margin:0;padding:12px 14px;border-radius:12px;background:var(--bg-2);font-size:13.5px;line-height:1.6}
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choice-btn{
+  min-height:50px;padding:8px 6px;border-radius:12px;border:1.5px solid var(--line);
+  background:var(--card-2);font-size:13.5px;font-weight:700;cursor:pointer;line-height:1.3;
+  transition:border-color .15s,background .15s,transform .08s;
+}
+.choice-btn:active{transform:scale(.99)}
+.choice-btn[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft);color:var(--teal);box-shadow:0 0 0 2px rgba(13,110,102,.18)}
+
+.step-nav{display:flex;gap:8px;margin-top:18px}
+.btn-back{
+  flex:none;padding:13px 12px;border-radius:12px;border:1px solid var(--line);
+  background:var(--card);font-size:12.5px;font-weight:700;color:var(--ink-2);cursor:pointer;
+}
+.btn-next{
+  flex:1;min-height:52px;padding:12px 10px;border-radius:14px;border:none;cursor:pointer;
+  background:linear-gradient(180deg,var(--teal),var(--teal-2));color:#fff;font-size:15.5px;font-weight:800;
+  letter-spacing:.03em;box-shadow:0 8px 18px rgba(9,80,73,.28);
+}
+@media (prefers-color-scheme: dark){ .btn-next{color:#06201d} }
+.btn-next:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+.btn-next:not(:disabled):active{transform:translateY(1px)}
+
+/* ---------- result ---------- */
+.result-panel{padding:0;background:transparent;border:none;box-shadow:none}
+.result-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:18px 16px 16px;
+}
+.result-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.result-kicker{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--teal)}
+.result-type{
+  display:inline-block;padding:4px 11px;border-radius:999px;font-size:11.5px;font-weight:800;
+  background:var(--amber-soft);color:var(--amber-ink);border:1px solid rgba(232,154,18,.4);
+}
+.result-lead{margin:0 0 10px;font-size:13.5px;color:var(--ink-2)}
+.result-main{text-align:center;padding:10px 8px 14px;border-radius:16px;background:linear-gradient(160deg,var(--teal-soft),var(--card-2));border:1px solid var(--line)}
+.result-save-label{margin:0;font-size:13px;font-weight:700;color:var(--ink-2);letter-spacing:.04em}
+.result-save{margin:2px 0 0;font-family:var(--num);font-weight:900;font-size:clamp(32px,9.6vw,44px);line-height:1.25;color:var(--teal);letter-spacing:.01em}
+.result-save.is-zero{font-size:clamp(28px,8.4vw,38px)}
+.result-save-sub{margin:2px 0 0;font-size:13px;font-weight:700;color:var(--ink)}
+
+.compare{margin-top:14px}
+.compare-row{margin-top:2px}
+.compare-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.compare-amount{font-family:var(--num);font-size:16px;font-weight:900;color:var(--ink)}
+.bar-track{height:16px;border-radius:999px;background:var(--bg-2);overflow:hidden;margin-top:4px}
+.bar-fill{height:100%;border-radius:999px;width:0;transition:width .9s cubic-bezier(.22,.8,.25,1)}
+.bar-now{background:linear-gradient(90deg,#f0a592,var(--coral))}
+.bar-after{background:linear-gradient(90deg,#57c9b9,var(--teal))}
+.compare-delta{text-align:center;font-size:12.5px;font-weight:800;color:var(--teal);margin:6px 0 4px;letter-spacing:.02em}
+
+.breakdown{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.bd-row{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:12px;background:var(--card-2);border:1px solid var(--line)}
+.bd-icon{flex:none;font-size:19px}
+.bd-body{flex:1;min-width:0}
+.bd-name{font-size:12.5px;font-weight:800;line-height:1.4}
+.bd-flow{font-size:11.5px;color:var(--ink-2);line-height:1.5}
+.bd-flow .bd-arrow{margin:0 4px}
+.bd-save{flex:none;font-size:12px;font-weight:800;color:var(--teal);text-align:right;max-width:104px;line-height:1.35}
+.bd-save.is-ok{color:var(--ink-2)}
+.bd-save.is-na{color:var(--ink-2);font-weight:700}
+.result-note{margin:12px 0 0;font-size:11px;color:var(--ink-2);line-height:1.6}
+.result-actions{display:flex;gap:8px;margin-top:12px}
+.btn-ghost{
+  flex:1;min-height:46px;padding:8px;border-radius:12px;border:1px solid var(--line);
+  background:var(--card);font-size:12.5px;font-weight:700;color:var(--ink-2);cursor:pointer;
+}
+
+/* ---------- PR section ---------- */
+.pr-section{margin:16px 0 6px}
+.pr-head h2{margin:0 0 6px;font-size:19px;font-weight:900;line-height:1.45;letter-spacing:.01em}
+.pr-tag{
+  display:inline-block;vertical-align:middle;margin-left:4px;padding:2px 8px;border-radius:6px;
+  font-size:11px;font-weight:800;letter-spacing:.06em;background:var(--amber-soft);color:var(--amber-ink);border:1px solid rgba(232,154,18,.45);
+}
+.pr-lead{margin:0 0 6px;font-size:12.5px;color:var(--ink-2)}
+.pr-timing{margin:6px 0 0;padding:9px 12px;border-radius:10px;font-size:12px;font-weight:700;line-height:1.55;background:var(--amber-soft);color:var(--amber-ink);border:1px solid rgba(232,154,18,.35)}
+.offer-list{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.offer-card{
+  position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);padding:14px 14px 14px;
+}
+.offer-card.is-top{border-color:var(--teal);box-shadow:0 0 0 2px rgba(13,110,102,.16),var(--shadow-sm)}
+.offer-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.offer-rank{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.02em}
+.offer-rank.r1{background:var(--teal);color:#fff}
+@media (prefers-color-scheme: dark){ .offer-rank.r1{color:#06201d} }
+.offer-rank.r2{background:var(--teal-soft);color:var(--teal)}
+.offer-rank.r3{background:var(--bg-2);color:var(--ink-2)}
+.offer-prtag{font-size:10.5px;font-weight:800;color:var(--amber-ink);background:var(--amber-soft);padding:2px 7px;border-radius:6px;border:1px solid rgba(232,154,18,.4)}
+.offer-name{margin:2px 0 4px;font-size:19px;font-weight:900;letter-spacing:.01em}
+.offer-desc{margin:0 0 8px;font-size:12.5px;color:var(--ink-2);line-height:1.6}
+.offer-points{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:4px}
+.offer-points li{position:relative;padding-left:19px;font-size:12.5px;line-height:1.55;color:var(--ink)}
+.offer-points li::before{content:"✓";position:absolute;left:0;top:0;color:var(--teal);font-weight:900;font-size:12px}
+.offer-reason{margin:0 0 10px;font-size:12px;font-weight:700;line-height:1.55;color:var(--teal);background:var(--teal-soft);border-radius:8px;padding:7px 10px}
+.offer-reason:empty{display:none}
+.offer-cta-wrap{display:block}
+.offer-cta{
+  display:flex;align-items:center;justify-content:center;min-height:50px;width:100%;
+  border-radius:13px;background:linear-gradient(180deg,#ffbe3b,#eda414);color:#3a2500;
+  font-size:15px;font-weight:900;text-decoration:none;letter-spacing:.03em;
+  box-shadow:0 6px 14px rgba(190,120,10,.24);
+}
+.offer-cta:active{transform:translateY(1px)}
+.offer-cta-pending{
+  display:flex;align-items:center;justify-content:center;min-height:46px;
+  border-radius:12px;background:var(--bg-2);color:var(--ink-2);font-size:13px;font-weight:700;
+}
+.pr-disclaimer{margin:10px 0 0;font-size:11px;color:var(--ink-2);line-height:1.6}
+
+/* ---------- tips / faq / about ---------- */
+.section-block{padding:18px 0 6px}
+.section-title{margin:0 0 10px;font-size:19px;font-weight:900;letter-spacing:.02em}
+.tip-list{display:flex;flex-direction:column;gap:10px}
+.tip-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:13px 14px;box-shadow:var(--shadow-sm)}
+.tip-card h3{margin:0 0 3px;font-size:14.5px;font-weight:800}
+.tip-card p{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.65}
+.tip-num{display:inline-block;margin-right:6px;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;text-align:center;line-height:22px;font-size:12px;font-weight:800}
+@media (prefers-color-scheme: dark){ .tip-num{color:#06201d} }
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:11px 13px;margin-bottom:8px}
+.faq summary{font-size:13.5px;font-weight:800;cursor:pointer;line-height:1.55}
+.faq details p{margin:8px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.7}
+.about-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+.about-table th,.about-table td{border:1px solid var(--line);padding:7px 8px;text-align:left;line-height:1.5}
+.about-table th{background:var(--card-2);font-weight:800;white-space:nowrap}
+.about-note{margin:10px 0 0;font-size:11.5px;color:var(--ink-2);line-height:1.65}
+
+/* ---------- footer ---------- */
+.site-footer{margin-top:24px;padding:20px 16px 30px;border-top:1px solid var(--line);background:var(--card-2);text-align:center;font-size:11.5px;color:var(--ink-2);line-height:1.7}
+.site-footer p{margin:0 0 6px}
+.site-footer .foot-brand{font-weight:800;font-size:13px;color:var(--ink)}
+</style>
+</head>
+<body id="top">
+
+<header class="site-header">
+  <a class="brand" href="#top"><span class="dot">💡</span>固定費ムダ診断</a>
+  <a class="header-cta" href="#check">診断する</a>
+</header>
+
+<main>
+<section class="hero">
+  <p class="hero-kicker">3ステップ・約30秒・登録不要</p>
+  <h1 class="hero-title">その通信費、<br><span>年間でムダ</span>になってませんか？</h1>
+  <p class="hero-lead">スマホのキャリアと自宅ネットの月額を選ぶだけ。年間の通信費と、見直しで浮く目安金額をその場で診断できます。</p>
+  <ul class="hero-tags">
+    <li>📱 スマホ代</li>
+    <li>📶 自宅ネット</li>
+    <li>🏠 引っ越し予定も考慮</li>
+  </ul>
+  <a class="hero-btn" href="#check">無料で診断スタート →</a>
+  <p class="hero-pr">PR：本ページはアフィリエイト広告（PR）を含みます</p>
+</section>
+
+<section id="check" class="check-section">
+  <div class="wrap">
+
+    <ol class="progress" id="progress" aria-label="診断の進み具合">
+      <li class="p-step" data-step="1"><span class="p-num">1</span><span class="p-txt">ネット環境</span></li>
+      <li class="p-step" data-step="2"><span class="p-num">2</span><span class="p-txt">料金・キャリア</span></li>
+      <li class="p-step" data-step="3"><span class="p-num">3</span><span class="p-txt">エリア・予定</span></li>
+      <li class="p-step" data-step="4"><span class="p-num">✓</span><span class="p-txt">診断結果</span></li>
+    </ol>
+
+    <!-- STEP 1 -->
+    <div class="panel" id="panel1">
+      <p class="step-kicker">STEP 1 / 3</p>
+      <h2 class="step-title">いまの自宅のネット環境は？</h2>
+      <p class="step-help">いちばん近いものを1つタップすると、次のステップへ進みます。</p>
+      <div class="opt-list" id="envOpts">
+        <button type="button" class="opt-btn" data-env="mansion" aria-pressed="false">
+          <span class="opt-icon">🏢</span>
+          <span class="opt-body"><span class="opt-title">マンション光回線</span><span class="opt-desc">集合住宅向けの光回線を契約中</span></span>
+          <span class="opt-check">›</span>
+        </button>
+        <button type="button" class="opt-btn" data-env="house" aria-pressed="false">
+          <span class="opt-icon">🏠</span>
+          <span class="opt-body"><span class="opt-title">戸建て光回線</span><span class="opt-desc">一戸建て向けの光回線を契約中</span></span>
+          <span class="opt-check">›</span>
+        </button>
+        <button type="button" class="opt-btn" data-env="router" aria-pressed="false">
+          <span class="opt-icon">📶</span>
+          <span class="opt-body"><span class="opt-title">ホームルーター・モバイルWi-Fi</span><span class="opt-desc">置くだけWi-Fi／持ち運びできるWi-Fi</span></span>
+          <span class="opt-check">›</span>
+        </button>
+        <button type="button" class="opt-btn" data-env="none" aria-pressed="false">
+          <span class="opt-icon">📵</span>
+          <span class="opt-body"><span class="opt-title">未契約（自宅Wi-Fiなし）</span><span class="opt-desc">スマホの回線だけで過ごしている</span></span>
+          <span class="opt-check">›</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="panel" id="panel2" hidden>
+      <p class="step-kicker">STEP 2 / 3</p>
+      <h2 class="step-title">月額のネット代とスマホキャリアは？</h2>
+
+      <div class="field" id="netBillField">
+        <label class="field-label" for="netBill">自宅ネットの月額料金（税込）</label>
+        <div class="bill-display"><span id="billValue">¥4,800</span><span class="bill-unit">/ 月</span></div>
+        <input type="range" id="netBill" min="0" max="10000" step="100" value="4800" aria-label="自宅ネットの月額料金">
+        <div class="range-scale"><span>¥0</span><span>¥5,000</span><span>¥10,000</span></div>
+        <div class="chip-row" id="billChips" aria-label="月額の候補">
+          <button type="button" class="chip" data-bill="3000" aria-pressed="false">3,000</button>
+          <button type="button" class="chip" data-bill="4000" aria-pressed="false">4,000</button>
+          <button type="button" class="chip" data-bill="5000" aria-pressed="false">5,000</button>
+          <button type="button" class="chip" data-bill="6000" aria-pressed="false">6,000</button>
+          <button type="button" class="chip" data-bill="7000" aria-pressed="false">7,000</button>
+          <button type="button" class="chip" data-bill="8000" aria-pressed="false">8,000</button>
+        </div>
+        <p class="field-hint">請求書の「回線利用料」などの合計を入れてください。わからなければだいたいでOKです。</p>
+      </div>
+
+      <div class="field" id="noNetNote" hidden>
+        <p class="nonet-note">📵 未契約なので、自宅ネットの月額は <strong>¥0</strong> として計算します。</p>
+      </div>
+
+      <div class="field">
+        <span class="field-label" id="carrierLabel">スマホのキャリア</span>
+        <div class="choice-grid" id="carrierOpts" role="group" aria-labelledby="carrierLabel">
+          <button type="button" class="choice-btn" data-carrier="docomo" aria-pressed="false">ドコモ</button>
+          <button type="button" class="choice-btn" data-carrier="au" aria-pressed="false">au</button>
+          <button type="button" class="choice-btn" data-carrier="softbank" aria-pressed="false">ソフトバンク</button>
+          <button type="button" class="choice-btn" data-carrier="rakuten" aria-pressed="false">楽天モバイル</button>
+          <button type="button" class="choice-btn" data-carrier="mvno" aria-pressed="false">格安SIM（MVNO）</button>
+          <button type="button" class="choice-btn" data-carrier="other" aria-pressed="false">その他・不明</button>
+        </div>
+      </div>
+
+      <div class="step-nav">
+        <button type="button" class="btn-back" data-goto="1">← STEP 1に戻る</button>
+        <button type="button" class="btn-next" id="toStep3" disabled>次へ →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="panel" id="panel3" hidden>
+      <p class="step-kicker">STEP 3 / 3</p>
+      <h2 class="step-title">お住まいのエリアと見直し予定は？</h2>
+
+      <div class="field">
+        <span class="field-label" id="areaLabel">お住まいのエリア</span>
+        <div class="choice-grid" id="areaOpts" role="group" aria-labelledby="areaLabel">
+          <button type="button" class="choice-btn" data-area="kanto" aria-pressed="false">関東</button>
+          <button type="button" class="choice-btn" data-area="kansai" aria-pressed="false">関西</button>
+          <button type="button" class="choice-btn" data-area="tokai" aria-pressed="false">東海</button>
+          <button type="button" class="choice-btn" data-area="other" aria-pressed="false">その他</button>
+        </div>
+        <p class="field-hint">「その他」は北海道・東北・中国・四国・九州・沖縄などです。</p>
+      </div>
+
+      <div class="field">
+        <span class="field-label" id="timingLabel">引っ越し・見直しの予定</span>
+        <div class="choice-grid" id="timingOpts" role="group" aria-labelledby="timingLabel">
+          <button type="button" class="choice-btn" data-timing="soon" aria-pressed="false">1ヶ月以内</button>
+          <button type="button" class="choice-btn" data-timing="m3" aria-pressed="false">3ヶ月以内</button>
+          <button type="button" class="choice-btn" data-timing="m6" aria-pressed="false">半年以内</button>
+          <button type="button" class="choice-btn" data-timing="undecided" aria-pressed="false">まだ決めていない</button>
+        </div>
+      </div>
+
+      <div class="step-nav">
+        <button type="button" class="btn-back" data-goto="2">← STEP 2に戻る</button>
+        <button type="button" class="btn-next" id="toResult" disabled>診断結果を見る →</button>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="panel result-panel" id="panelResult" hidden>
+      <div class="result-card" id="resultCard">
+        <div class="result-top">
+          <span class="result-kicker">診断結果</span>
+          <span class="result-type" id="resultType">—</span>
+        </div>
+        <p class="result-lead" id="resultLead"></p>
+
+        <div class="result-main">
+          <p class="result-save-label" id="saveLabel">見直しで年間</p>
+          <p class="result-save" id="saveAmount">—</p>
+          <p class="result-save-sub" id="saveSub"></p>
+        </div>
+
+        <div class="compare" aria-label="年間通信費の比較グラフ">
+          <div class="compare-row">
+            <div class="compare-head"><span class="compare-name">現在の年間通信費（目安）</span><strong class="compare-amount" id="annualNow" data-slot-text="annualNow">¥0</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-now" id="barNow" data-slot-text="barNow"></div></div>
+          </div>
+          <div class="compare-delta" id="compareDelta" data-slot-text="compareDelta">—</div>
+          <div class="compare-row">
+            <div class="compare-head"><span class="compare-name">見直し後の年間目安</span><strong class="compare-amount" id="annualAfter" data-slot-text="annualAfter">¥0</strong></div>
+            <div class="bar-track"><div class="bar-fill bar-after" id="barAfter" data-slot-text="barAfter"></div></div>
+          </div>
+        </div>
+
+        <ul class="breakdown" id="breakdown" data-slot-text="breakdown"></ul>
+
+        <p class="result-note">※一般的な料金水準をもとにした概算です。実際の料金・キャンペーン内容は各社公式サイトでご確認ください。入力内容はブラウザ内だけで計算され、送信・保存されません。</p>
+        <div class="result-actions">
+          <button type="button" class="btn-ghost" id="editBtn">条件を変える</button>
+          <button type="button" class="btn-ghost" id="restartBtn">最初からやり直す</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PR BLOCK: result のすぐ直下 -->
+    <section id="prSection" class="pr-section" aria-labelledby="prHeading" data-slot-text="prSection" hidden>
+      <div class="pr-head">
+        <h2 id="prHeading">今すぐ見直してキャッシュバック・月額削減を狙う <span class="pr-tag">PR</span></h2>
+        <p class="pr-lead" id="prLead">あなたの回答に合わせて、相性のよい光回線を3社からおすすめ順に表示しています。</p>
+        <p class="pr-timing" id="prTiming" hidden></p>
+      </div>
+
+      <div class="offer-list" id="offerList">
+
+        <!-- A8_SLOT:SOFTBANK_START -->
+        <article class="offer-card" data-offer="softbank" id="offer-softbank">
+          <div class="offer-top">
+            <span class="offer-rank r2" data-rank>○ 相性のよい候補</span>
+            <span class="offer-prtag">PR｜光回線</span>
+          </div>
+          <h3 class="offer-name">SoftBank光</h3>
+          <p class="offer-desc">ソフトバンク・ワイモバイルユーザーならセット割引の対象に。全国で選びやすい定番の光回線です。</p>
+          <ul class="offer-points">
+            <li>ソフトバンク／ワイモバイルとのセット割引に対応（条件あり）</li>
+            <li>新規開通・他社転用どちらもキャンペーンの対象</li>
+            <li>全国エリア対応（一部対象外地域あり）</li>
+          </ul>
+          <p class="offer-reason" data-reason></p>
+          <div class="offer-cta-wrap">
+            <!-- A8_LINK:SOFTBANK_START -->
+            <span class="offer-cta offer-cta-pending">広告リンク準備中</span>
+            <!-- A8_LINK:SOFTBANK_END -->
+          </div>
+        </article>
+        <!-- A8_SLOT:SOFTBANK_END -->
+
+        <!-- A8_SLOT:AUHIKARI_START -->
+        <article class="offer-card" data-offer="auhikari" id="offer-auhikari">
+          <div class="offer-top">
+            <span class="offer-rank r2" data-rank>○ 相性のよい候補</span>
+            <span class="offer-prtag">PR｜光回線</span>
+          </div>
+          <h3 class="offer-name">auひかり</h3>
+          <p class="offer-desc">au・UQモバイルユーザーはセット割引の対象に。高額キャッシュバックを狙いたいなら要チェックです。※沖縄・離島は対象外</p>
+          <ul class="offer-points">
+            <li>au／UQモバイルとのセット割引に対応（条件あり）</li>
+            <li>新規開通で高額キャッシュバックのキャンペーン実施中</li>
+            <li>関東・関西・東海など主要エリア対応（沖縄・離島は対象外）</li>
+          </ul>
+          <p class="offer-reason" data-reason></p>
+          <div class="offer-cta-wrap">
+            <!-- A8_LINK:AUHIKARI_START -->
+            <span class="offer-cta offer-cta-pending">広告リンク準備中</span>
+            <!-- A8_LINK:AUHIKARI_END -->
+          </div>
+        </article>
+        <!-- A8_SLOT:AUHIKARI_END -->
+
+        <!-- A8_SLOT:BIGLOBE_START -->
+        <article class="offer-card" data-offer="biglobe" id="offer-biglobe">
+          <div class="offer-top">
+            <span class="offer-rank r2" data-rank>○ 相性のよい候補</span>
+            <span class="offer-prtag">PR｜光回線</span>
+          </div>
+          <h3 class="offer-name">BIGLOBE光</h3>
+          <p class="offer-desc">工事費無料キャンペーン実施中。キャリアを問わず選びやすい、オールラウンドな光回線です。</p>
+          <ul class="offer-points">
+            <li>工事費無料キャンペーン実施中（条件は公式サイトで確認）</li>
+            <li>3年プランは集合住宅 4,378円〜／戸建て 5,478円〜（税込・一例）</li>
+            <li>キャリアを問わず選べるオールラウンドタイプ</li>
+          </ul>
+          <p class="offer-reason" data-reason></p>
+          <div class="offer-cta-wrap">
+            <!-- A8_LINK:BIGLOBE_START -->
+            <span class="offer-cta offer-cta-pending">広告リンク準備中</span>
+            <!-- A8_LINK:BIGLOBE_END -->
+          </div>
+        </article>
+        <!-- A8_SLOT:BIGLOBE_END -->
+
+      </div>
+
+      <p class="pr-disclaimer">※本ブロックはアフィリエイト広告（PR）です。料金・キャッシュバックなどのキャンペーン内容は時期により変動します。最新の条件は各公式サイトでご確認ください。</p>
+    </section>
+
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="wrap">
+    <h2 class="section-title">🔍 固定費見直しのコツ 3つ</h2>
+    <div class="tip-list">
+      <div class="tip-card">
+        <h3><span class="tip-num">1</span>スマホと同じ系統の光回線でセット割</h3>
+        <p>自宅の光回線をスマホと同じキャリア系にすると、スマホ代が毎月割引になる「セット割」の対象になる場合があります。乗り換え前に条件をチェックしましょう。</p>
+      </div>
+      <div class="tip-card">
+        <h3><span class="tip-num">2</span>工事費・キャッシュバックを比べる</h3>
+        <p>光回線のキャンペーンは会社や時期によって内容が変わります。工事費が無料になるキャンペーンやキャッシュバックの有無を、複数社で比べてから決めるのがおすすめです。</p>
+      </div>
+      <div class="tip-card">
+        <h3><span class="tip-num">3</span>引っ越しと同時に申し込む</h3>
+        <p>新居での開通工事と同時に申し込むと、工事の予約が取りやすく、キャンペーン条件も満たしやすくなります。引っ越しの1〜2ヶ月前から準備しておくと安心です。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="wrap">
+    <h2 class="section-title">❓ よくある質問</h2>
+    <div class="faq">
+      <details>
+        <summary>診断結果の金額はそのまま削減できますか？</summary>
+        <p>いいえ。入力いただいた内容と一般的な料金水準をもとに計算した「目安」です。実際の料金・割引・キャンペーンはご契約内容や時期によって異なりますので、必ず各社の公式サイトで最新の条件をご確認ください。</p>
+      </details>
+      <details>
+        <summary>乗り換えにはどれくらいかかりますか？</summary>
+        <p>光回線の乗り換えは、お申し込みから開通工事まで一般的に2〜4週間程度かかるとされています。工事日程は混み合う時期もあるため、余裕を持って早めに申し込むのがおすすめです。</p>
+      </details>
+      <details>
+        <summary>引っ越しの予定があるときはどうすればいい？</summary>
+        <p>新居での開通工事とあわせて申し込むのがおすすめです。今の回線の解約タイミングや工事費の残債がある場合は、各サービスの案内を確認してから手続きしましょう。</p>
+      </details>
+      <details>
+        <summary>スマホ代も一緒に安くできますか？</summary>
+        <p>大手キャリアから格安SIM（MVNO）やオンライン専用プランに乗り換えると、月々の負担を下げられる場合があります。自宅の光回線とセットで見直すと、ダブルで節約できる可能性があります。</p>
+      </details>
+      <details>
+        <summary>入力した情報は保存・送信されますか？</summary>
+        <p>されません。入力内容はお使いのブラウザ内だけで計算に使われ、サーバーへの送信や保存は行いません。ページを閉じると入力内容は消えます。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="wrap">
+    <h2 class="section-title">📊 診断のしくみ</h2>
+    <div class="tip-card">
+      <p style="margin:0 0 8px">「スマホ・自宅ネットの年間固定費ムダ診断」は、ご入力いただいた現在のネット環境・月額料金・スマホキャリアから、一般的な料金水準と比較して年間の通信費と見直しの目安金額を試算する無料ツールです。</p>
+      <table class="about-table">
+        <tr><th>自宅ネット</th><td>マンション光 4,000円/月・戸建て光 5,000円/月・ホームルーター 4,500円/月を一般的な水準として比較</td></tr>
+        <tr><th>スマホ（1回線・20GB前後の目安）</th><td>ドコモ 6,500円・au 6,000円・ソフトバンク 6,000円・楽天モバイル 3,200円・格安SIM 2,500円/月</td></tr>
+        <tr><th>見直し後の目安</th><td>自宅ネットは上記水準との差、スマホは格安SIM等を利用した場合の 2,500〜3,000円/月 を目安として計算</td></tr>
+      </table>
+      <p class="about-note">※上記の金額は一般的な目安であり、実際の料金・割引・キャンペーンとは異なる場合があります。本サイトは特定の事業者を保証・推奨するものではなく、掲載している広告（PR）の詳細・条件は各公式サイトでご確認ください。</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <p class="foot-brand">💡 固定費ムダ診断</p>
+  <p>当サイトはアフィリエイト広告（PR）を含みます。</p>
+  <p>料金・キャンペーン内容は変更されている場合があります。掲載情報は目安としてご覧ください。</p>
+  <p>© 2026 固定費ムダ診断</p>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  var ENVS = {
+    mansion: {label:'マンション光回線', short:'マンション光', icon:'🏢', bench:4000, typical:4800},
+    house:   {label:'戸建て光回線', short:'戸建て光', icon:'🏠', bench:5000, typical:5800},
+    router:  {label:'ホームルーター・モバイルWi-Fi', short:'ホームルーター', icon:'📶', bench:4500, typical:4900},
+    none:    {label:'未契約（自宅Wi-Fiなし）', short:'未契約', icon:'📵', bench:0, typical:0}
+  };
+  var CARRIERS = {
+    docomo:   {label:'ドコモ', now:6500, after:3000},
+    au:       {label:'au', now:6000, after:3000},
+    softbank: {label:'ソフトバンク', now:6000, after:3000},
+    rakuten:  {label:'楽天モバイル', now:3200, after:3200},
+    mvno:     {label:'格安SIM（MVNO）', now:2500, after:2500},
+    other:    {label:'その他・不明', now:null, after:null}
+  };
+  var AREAS = { kanto:'関東', kansai:'関西', tokai:'東海', other:'その他（北海道・東北・中国・四国・九州・沖縄）' };
+  var TIMINGS = { soon:'1ヶ月以内', m3:'3ヶ月以内', m6:'半年以内', undecided:'特に決めていない' };
+  var RANK_LABELS = ['◎ あなたに一番おすすめ', '○ 相性のよい候補', '△ 比較してお得な方を'];
+
+  var state = { env:null, netBill:0, carrier:null, area:null, timing:null, step:1, maxStep:1 };
+
+  function $(id){ return document.getElementById(id); }
+  function yen(n){ return '¥' + Math.round(n).toLocaleString('ja-JP'); }
+
+  /* ---------- progress & step navigation ---------- */
+  var progressEls = Array.prototype.slice.call(document.querySelectorAll('#progress .p-step'));
+  function updateProgress(){
+    progressEls.forEach(function(el){
+      var s = +el.getAttribute('data-step');
+      el.classList.toggle('is-current', s === state.step);
+      el.classList.toggle('is-done', s < state.step || (s <= state.maxStep && s !== state.step));
+      if (s <= state.maxStep && s !== state.step) {
+        el.setAttribute('role','button');
+        el.setAttribute('tabindex','0');
+      } else {
+        el.removeAttribute('role');
+        el.removeAttribute('tabindex');
+      }
+      if (s === state.step) el.setAttribute('aria-current','step'); else el.removeAttribute('aria-current');
+    });
+  }
+  function progressJump(s){
+    if (s <= state.maxStep && s !== state.step) goStep(s, true);
+  }
+  progressEls.forEach(function(el){
+    el.addEventListener('click', function(){ progressJump(+el.getAttribute('data-step')); });
+    el.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); progressJump(+el.getAttribute('data-step')); } });
+  });
+
+  function goStep(n, noScroll){
+    state.step = n;
+    if (n > state.maxStep) state.maxStep = n;
+    ['panel1','panel2','panel3','panelResult'].forEach(function(id, i){
+      $(id).hidden = (i + 1 !== n);
+    });
+    $('prSection').hidden = (n !== 4);
+    updateProgress();
+    if (n === 4) renderResult();
+    if (!noScroll) {
+      var el = $('check');
+      var top = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - 58;
+      try { window.scrollTo({top: top, behavior: 'smooth'}); } catch (err) { window.scrollTo(0, top); }
+    }
+  }
+
+  /* ---------- STEP 1: env ---------- */
+  var envBtns = Array.prototype.slice.call(document.querySelectorAll('#envOpts .opt-btn'));
+  envBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var env = btn.getAttribute('data-env');
+      state.env = env;
+      envBtns.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      if (env === 'none') {
+        state.netBill = 0;
+        $('netBill').value = 0;
+      } else {
+        state.netBill = ENVS[env].typical;
+        $('netBill').value = ENVS[env].typical;
+      }
+      syncBillUI();
+      goStep(2);
+    });
+  });
+
+  /* ---------- STEP 2: bill + carrier ---------- */
+  function syncBillUI(){
+    $('billValue').textContent = yen(state.netBill);
+    var isNone = state.env === 'none';
+    $('netBillField').hidden = isNone;
+    $('noNetNote').hidden = !isNone;
+    Array.prototype.slice.call(document.querySelectorAll('#billChips .chip')).forEach(function(c){
+      c.setAttribute('aria-pressed', (+c.getAttribute('data-bill') === state.netBill) ? 'true' : 'false');
+    });
+  }
+  $('netBill').addEventListener('input', function(){
+    state.netBill = Math.max(0, Math.min(10000, +this.value));
+    syncBillUI();
+  });
+  Array.prototype.slice.call(document.querySelectorAll('#billChips .chip')).forEach(function(chip){
+    chip.addEventListener('click', function(){
+      state.netBill = +chip.getAttribute('data-bill');
+      $('netBill').value = state.netBill;
+      syncBillUI();
+    });
+  });
+
+  var carrierBtns = Array.prototype.slice.call(document.querySelectorAll('#carrierOpts .choice-btn'));
+  carrierBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      state.carrier = btn.getAttribute('data-carrier');
+      carrierBtns.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      $('toStep3').disabled = !state.carrier;
+    });
+  });
+  $('toStep3').addEventListener('click', function(){ if (state.carrier) goStep(3); });
+
+  /* ---------- STEP 3: area + timing ---------- */
+  var areaBtns = Array.prototype.slice.call(document.querySelectorAll('#areaOpts .choice-btn'));
+  var timingBtns = Array.prototype.slice.call(document.querySelectorAll('#timingOpts .choice-btn'));
+  function checkStep3Ready(){
+    $('toResult').disabled = !(state.area && state.timing);
+  }
+  areaBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      state.area = btn.getAttribute('data-area');
+      areaBtns.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      checkStep3Ready();
+    });
+  });
+  timingBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      state.timing = btn.getAttribute('data-timing');
+      timingBtns.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      checkStep3Ready();
+    });
+  });
+  $('toResult').addEventListener('click', function(){ if (state.area && state.timing) goStep(4); });
+
+  Array.prototype.slice.call(document.querySelectorAll('[data-goto]')).forEach(function(btn){
+    btn.addEventListener('click', function(){ goStep(+btn.getAttribute('data-goto')); });
+  });
+
+  /* ---------- result computation ---------- */
+  function compute(){
+    var env = ENVS[state.env];
+    var carrier = CARRIERS[state.carrier];
+    var netNow = state.env === 'none' ? 0 : state.netBill;
+    var netAfter = state.env === 'none' ? 0 : Math.min(netNow, env.bench);
+    var netSaveY = (netNow - netAfter) * 12;
+    var hasPhone = carrier.now !== null;
+    var phoneNowMo = hasPhone ? carrier.now : 0;
+    var phoneAfterMo = hasPhone ? carrier.after : 0;
+    var phoneNowY = phoneNowMo * 12;
+    var phoneAfterY = phoneAfterMo * 12;
+    var phoneSaveY = phoneNowY - phoneAfterY;
+    var annualNow = netNow * 12 + phoneNowY;
+    var annualAfter = netAfter * 12 + phoneAfterY;
+    var saveY = Math.max(0, annualNow - annualAfter);
+    return {
+      env: env, carrier: carrier, hasPhone: hasPhone,
+      netNow: netNow, netAfter: netAfter, netSaveY: netSaveY,
+      phoneNowMo: phoneNowMo, phoneAfterMo: phoneAfterMo, phoneSaveY: phoneSaveY,
+      annualNow: annualNow, annualAfter: annualAfter, saveY: saveY
+    };
+  }
+
+  function fmtMan(v){
+    if (v <= 0) return '0円';
+    if (v < 10000) return yen(v);
+    var man = Math.round(v / 1000) / 10;
+    return man.toFixed(1).replace(/\.0$/, '') + '万円';
+  }
+
+  function renderResult(){
+    var c = compute();
+    var saveY = c.saveY;
+
+    // type & lead
+    var type, lead;
+    if (state.env === 'none' && c.phoneSaveY === 0) {
+      type = 'これから検討タイプ';
+      lead = '自宅ネットは未契約。必要になったら、光回線のキャンペーンをチェックしておくと安心です。';
+    } else if (saveY === 0) {
+      type = '節約上手タイプ';
+      lead = '大きなムダは見つかりませんでした。今のプランはすでに優秀な部類です。';
+    } else if (c.netSaveY > 0 && c.phoneSaveY > 0) {
+      type = 'W見直しどきタイプ';
+      lead = '自宅ネットとスマホ代、両方にムダが隠れています。まとめて見直すと効果が大きいです。';
+    } else if (c.netSaveY > 0) {
+      type = '自宅ネット見直しタイプ';
+      lead = '自宅ネットの乗り換えで、年間の固定費が下がりそうです。';
+    } else {
+      type = 'スマホ見直しタイプ';
+      lead = '自宅ネットは手頃な水準。スマホ代の見直しで浮かせられそうです。';
+    }
+    $('resultType').textContent = type;
+    $('resultLead').textContent = lead;
+
+    // main saving
+    var saveEl = $('saveAmount');
+    if (saveY > 0) {
+      $('saveLabel').textContent = '見直しで年間';
+      saveEl.textContent = '最大 約' + fmtMan(saveY);
+      saveEl.classList.remove('is-zero');
+      $('saveSub').textContent = '浮くかも！（月あたり 約' + yen(saveY / 12) + '）';
+    } else {
+      $('saveLabel').textContent = '見直しで浮く金額';
+      saveEl.textContent = 'ほぼ0円';
+      saveEl.classList.add('is-zero');
+      $('saveSub').textContent = '今の契約はすでに優秀な部類です';
+    }
+
+    // compare bars
+    $('annualNow').textContent = yen(c.annualNow);
+    $('annualAfter').textContent = yen(c.annualAfter);
+    var afterPct = c.annualNow > 0 ? Math.round(c.annualAfter / c.annualNow * 100) : 0;
+    if (afterPct === 0 && c.annualAfter > 0) afterPct = 2;
+    $('barNow').style.width = '100%';
+    $('barAfter').style.width = afterPct + '%';
+    var deltaEl = $('compareDelta');
+    if (saveY > 0 && c.annualNow > 0) {
+      var pct = Math.max(1, Math.round(saveY / c.annualNow * 100));
+      deltaEl.textContent = '年間 −' + yen(saveY) + '（約' + pct + '%削減）';
+    } else {
+      deltaEl.textContent = '年間の差額なし';
+    }
+
+    // breakdown
+    var rows = [];
+    if (state.env === 'none') {
+      rows.push('<li class="bd-row"><span class="bd-icon">📵</span><div class="bd-body"><div class="bd-name">自宅ネット（未契約）</div><div class="bd-flow">いまは自宅インターネットなし</div></div><span class="bd-save is-na">対象外</span></li>');
+    } else {
+      var netDiff = c.netNow - c.netAfter;
+      rows.push('<li class="bd-row"><span class="bd-icon">' + c.env.icon + '</span><div class="bd-body"><div class="bd-name">自宅ネット（' + c.env.short + '）</div><div class="bd-flow"><span>' + yen(c.netNow) + '/月</span><span class="bd-arrow">→</span><span>' + yen(c.netAfter) + '/月</span></div></div>' +
+        (netDiff > 0 ? '<span class="bd-save">年 −' + yen(netDiff * 12) + '</span>' : '<span class="bd-save is-ok">✓ 安い水準</span>') + '</li>');
+    }
+    if (c.hasPhone) {
+      var pDiff = c.phoneNowMo - c.phoneAfterMo;
+      rows.push('<li class="bd-row"><span class="bd-icon">📱</span><div class="bd-body"><div class="bd-name">スマホ（' + c.carrier.label + '）</div><div class="bd-flow"><span>' + yen(c.phoneNowMo) + '/月（目安）</span><span class="bd-arrow">→</span><span>' + yen(c.phoneAfterMo) + '/月</span></div></div>' +
+        (pDiff > 0 ? '<span class="bd-save">年 −' + yen(pDiff * 12) + '</span>' : '<span class="bd-save is-ok">✓ 安い水準</span>') + '</li>');
+    } else {
+      rows.push('<li class="bd-row"><span class="bd-icon">📱</span><div class="bd-body"><div class="bd-name">スマホ（その他・不明）</div><div class="bd-flow">契約内容が不明のため計算対象外</div></div><span class="bd-save is-na">対象外</span></li>');
+    }
+    $('breakdown').innerHTML = rows.join('');
+
+    // PR section personalization
+    renderPR(c);
+  }
+
+  /* ---------- PR offers ---------- */
+  function offerOrder(s){
+    if (s.carrier === 'softbank') return ['softbank', 'biglobe', 'auhikari'];
+    if (s.carrier === 'au') return ['auhikari', 'biglobe', 'softbank'];
+    return ['biglobe', 'auhikari', 'softbank'];
+  }
+  function offerReason(id, s){
+    var bits = [];
+    if (id === 'softbank') {
+      if (s.carrier === 'softbank') bits.push('ソフトバンク・ワイモバイルのご利用ならセット割引の対象になり得るので相性◎。');
+      else bits.push('全国対応の定番。乗り換え先の比較対象として選びやすい一本です。');
+    } else if (id === 'auhikari') {
+      if (s.carrier === 'au') bits.push('auのご利用ならセット割引の対象になり得るので相性◎。');
+      else bits.push('高額キャッシュバックを狙うなら要チェック。※沖縄・離島は対象外。');
+    } else {
+      if (s.carrier === 'docomo' || s.carrier === 'rakuten' || s.carrier === 'mvno' || s.carrier === 'other') bits.push('キャリアを問わず選びやすく、あなたの条件では第一候補になりやすい光回線です。');
+      else bits.push('工事費無料キャンペーンが魅力のオールラウンド型。乗り換え先の比較にどうぞ。');
+    }
+    if (s.env === 'router') bits.push('ホームルーターからの乗り換え先としても検討しやすいです。');
+    if (s.timing === 'soon') bits.push('引っ越し・新居の開通とあわせて申し込むのがおすすめです。');
+    return bits.join('');
+  }
+  function renderPR(c){
+    var order = offerOrder(state);
+    var list = $('offerList');
+    var cards = {};
+    Array.prototype.slice.call(list.querySelectorAll('.offer-card')).forEach(function(card){
+      cards[card.getAttribute('data-offer')] = card;
+    });
+    order.forEach(function(id, i){
+      var card = cards[id];
+      if (!card) return;
+      list.appendChild(card);
+      card.classList.toggle('is-top', i === 0);
+      var rk = card.querySelector('[data-rank]');
+      rk.textContent = RANK_LABELS[i];
+      rk.className = 'offer-rank r' + (i + 1);
+      card.querySelector('[data-reason]').textContent = offerReason(id, state);
+    });
+
+    $('prLead').textContent = 'あなたの回答（' + (state.carrier ? CARRIERS[state.carrier].label : '') + '・' + (state.env ? ENVS[state.env].short : '') + '・' + (state.area ? AREAS[state.area] : '') + '）に合わせて、おすすめ順に並べ替えました。';
+
+    var timingEl = $('prTiming');
+    var tmsg = '';
+    if (state.timing === 'soon') tmsg = '🏠 引っ越し・新居の開通と同時の申し込みがおすすめです。工事が混み合う前に早めにチェックを。';
+    else if (state.timing === 'm3') tmsg = '🏠 3ヶ月以内の引っ越し予定なら、今のうちから比較しておくと安心です。';
+    else if (state.timing === 'm6') tmsg = '見直しは早めの準備がお得。キャンペーン条件は時期で変わるので最新情報をチェック。';
+    timingEl.hidden = !tmsg;
+    timingEl.textContent = tmsg;
+  }
+
+  /* ---------- result actions ---------- */
+  $('editBtn').addEventListener('click', function(){ goStep(1); });
+  $('restartBtn').addEventListener('click', function(){
+    state.env = null; state.netBill = 0; state.carrier = null; state.area = null; state.timing = null;
+    state.maxStep = 1;
+    envBtns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+    carrierBtns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+    areaBtns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+    timingBtns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+    $('toStep3').disabled = true;
+    $('toResult').disabled = true;
+    $('netBill').value = 4800;
+    syncBillUI();
+    goStep(1);
+  });
+
+  /* ---------- init ---------- */
+  syncBillUI();
+  updateProgress();
+})();
+</script>
+</body>
+</html>
