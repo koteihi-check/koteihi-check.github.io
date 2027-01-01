@@ -558,7 +558,7 @@ input[type="range"]{width:100%;height:38px;accent-color:var(--teal);cursor:point
             <span class="offer-prtag">PR｜光回線</span>
           </div>
           <h3 class="offer-name">ビジモ光</h3>
-          <p class="offer-desc">NTT東日本・西日本のフレッツ光回線を使う光コラボ。フレッツ光からの乗り換えなら工事なしで、新規お申込みは最大30,000円キャッシュバックの対象です。</p>
+          <p class="offer-desc">NTT東日本・西日本のフレッツ光回線を使う光コラボ。新規お申込みは最大30,000円キャッシュバックの対象です。</p>
           <ul class="offer-points">
             <li>NTTフレッツ光回線の光コラボ（1ギガ／10ギガプラン）</li>
             <li>新規お申込みで最大30,000円キャッシュバック実施中（時期・条件は公式サイトで確認）</li>
@@ -945,8 +945,7 @@ input[type="range"]{width:100%;height:38px;accent-color:var(--teal);cursor:point
       if (s.carrier === 'softbank') bits.push('ソフトバンク・ワイモバイルのご利用ならセット割引の対象になり得るので相性◎。');
       else bits.push('全国対応の定番。乗り換え先の比較対象として選びやすい一本です。');
     } else if (id === 'bizimo') {
-      bits.push('NTTフレッツ光回線を使う光コラボ。フレッツ光からなら工事なしで乗り換えられるので、比較候補としてチェックしやすいです。');
-      if (s.env === 'mansion' || s.env === 'house') bits.push('いまフレッツ光をご利用中の場合は、回線はそのままで乗り換え手続きが進められます。');
+      bits.push('フレッツ光をご利用中なら工事なしで乗り換えられるので、乗り換え先の比較候補としてチェックしやすいです。');
     } else {
       if (s.carrier === 'softbank') bits.push('工事費無料キャンペーンが魅力のオールラウンド型。乗り換え先の比較にどうぞ。');
       else bits.push('キャリアを問わず選びやすく、あなたの条件では第一候補になりやすい光回線です。');
