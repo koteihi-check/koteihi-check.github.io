@@ -551,27 +551,27 @@ input[type="range"]{width:100%;height:38px;accent-color:var(--teal);cursor:point
         </article>
         <!-- A8_SLOT:SOFTBANK_END -->
 
-        <!-- A8_SLOT:AUHIKARI_START -->
-        <article class="offer-card" data-offer="auhikari" id="offer-auhikari">
+        <!-- A8_SLOT:BIZIMO_START -->
+        <article class="offer-card" data-offer="bizimo" id="offer-bizimo">
           <div class="offer-top">
             <span class="offer-rank r2" data-rank>○ 相性のよい候補</span>
             <span class="offer-prtag">PR｜光回線</span>
           </div>
-          <h3 class="offer-name">auひかり</h3>
-          <p class="offer-desc">au・UQモバイルユーザーはセット割引の対象に。高額キャッシュバックを狙いたいなら要チェックです。※沖縄・離島は対象外</p>
+          <h3 class="offer-name">ビジモ光</h3>
+          <p class="offer-desc">NTT東日本・西日本のフレッツ光回線を使う光コラボ。フレッツ光からの乗り換えなら工事なしで、新規お申込みは最大30,000円キャッシュバックの対象です。</p>
           <ul class="offer-points">
-            <li>au／UQモバイルとのセット割引に対応（条件あり）</li>
-            <li>最大131,000円キャッシュバック実施中・初期工事費が実質無料（時期・条件は公式サイトで確認）</li>
-            <li>関東・関西・東海など主要エリア対応（沖縄・離島は対象外）</li>
+            <li>NTTフレッツ光回線の光コラボ（1ギガ／10ギガプラン）</li>
+            <li>新規お申込みで最大30,000円キャッシュバック実施中（時期・条件は公式サイトで確認）</li>
+            <li>フレッツ光が開通しているエリアなら工事なしで乗り換え可（提供エリアは公式サイトで確認）</li>
           </ul>
           <p class="offer-reason" data-reason></p>
           <div class="offer-cta-wrap">
-            <!-- A8_LINK:AUHIKARI_START -->
-            <a class="offer-cta" href="https://px.a8.net/svt/ejp?a8mat=4BJ327+448ZYA+42Y0+5YRHE" target="_blank" rel="noopener sponsored nofollow">新生活をおトクに♪最大131,000円キャッシュバック実施中！さらに初期工事費が実質無料！【auひかり】</a> <img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BJ327+448ZYA+42Y0+5YRHE" alt="">
-            <!-- A8_LINK:AUHIKARI_END -->
+            <!-- A8_LINK:BIZIMO_START -->
+            <a class="offer-cta" href="https://px.a8.net/svt/ejp?a8mat=4GT7ZY+FEW24I+4BRI+1HL85U" target="_blank" rel="noopener sponsored nofollow">新規お申込みで最大30,000円キャッシュバック実施中！【ビジモ光】</a> <img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4GT7ZY+FEW24I+4BRI+1HL85U" alt="">
+            <!-- A8_LINK:BIZIMO_END -->
           </div>
         </article>
-        <!-- A8_SLOT:AUHIKARI_END -->
+        <!-- A8_SLOT:BIZIMO_END -->
 
         <!-- A8_SLOT:BIGLOBE_START -->
         <article class="offer-card" data-offer="biglobe" id="offer-biglobe">
@@ -936,21 +936,20 @@ input[type="range"]{width:100%;height:38px;accent-color:var(--teal);cursor:point
 
   /* ---------- PR offers ---------- */
   function offerOrder(s){
-    if (s.carrier === 'softbank') return ['softbank', 'biglobe', 'auhikari'];
-    if (s.carrier === 'au') return ['auhikari', 'biglobe', 'softbank'];
-    return ['biglobe', 'auhikari', 'softbank'];
+    if (s.carrier === 'softbank') return ['softbank', 'biglobe', 'bizimo'];
+    return ['biglobe', 'bizimo', 'softbank'];
   }
   function offerReason(id, s){
     var bits = [];
     if (id === 'softbank') {
       if (s.carrier === 'softbank') bits.push('ソフトバンク・ワイモバイルのご利用ならセット割引の対象になり得るので相性◎。');
       else bits.push('全国対応の定番。乗り換え先の比較対象として選びやすい一本です。');
-    } else if (id === 'auhikari') {
-      if (s.carrier === 'au') bits.push('auのご利用ならセット割引の対象になり得るので相性◎。');
-      else bits.push('高額キャッシュバックを狙うなら要チェック。※沖縄・離島は対象外。');
+    } else if (id === 'bizimo') {
+      bits.push('NTTフレッツ光回線を使う光コラボ。フレッツ光からなら工事なしで乗り換えられるので、比較候補としてチェックしやすいです。');
+      if (s.env === 'mansion' || s.env === 'house') bits.push('いまフレッツ光をご利用中の場合は、回線はそのままで乗り換え手続きが進められます。');
     } else {
-      if (s.carrier === 'docomo' || s.carrier === 'rakuten' || s.carrier === 'mvno' || s.carrier === 'other') bits.push('キャリアを問わず選びやすく、あなたの条件では第一候補になりやすい光回線です。');
-      else bits.push('工事費無料キャンペーンが魅力のオールラウンド型。乗り換え先の比較にどうぞ。');
+      if (s.carrier === 'softbank') bits.push('工事費無料キャンペーンが魅力のオールラウンド型。乗り換え先の比較にどうぞ。');
+      else bits.push('キャリアを問わず選びやすく、あなたの条件では第一候補になりやすい光回線です。');
     }
     if (s.env === 'router') bits.push('ホームルーターからの乗り換え先としても検討しやすいです。');
     if (s.timing === 'soon') bits.push('引っ越し・新居の開通とあわせて申し込むのがおすすめです。');
